@@ -5,6 +5,9 @@ import { sql } from '@/lib/db'
 import { createMockSession, mockGetServerSession } from '../lib/test-client'
 import { testDb, resetTestDb, createTestUser } from '../lib/db.mock'
 
+const PRO_PRICE = 'price_test_pro'
+process.env.STRIPE_PRICE_MONTHLY = PRO_PRICE
+
 jest.mock('next-auth')
 jest.mock('@/lib/stripe')
 jest.mock('@/lib/db')
@@ -22,7 +25,7 @@ describe('/api/stripe/checkout', () => {
             const request = new Request('http://localhost:3000/api/stripe/checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ priceId: 'price_test' }),
+                body: JSON.stringify({ priceId: PRO_PRICE }),
             })
 
             const response = await POST(request as any)
@@ -51,7 +54,7 @@ describe('/api/stripe/checkout', () => {
             const request = new Request('http://localhost:3000/api/stripe/checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ priceId: 'price_test_pro' }),
+                body: JSON.stringify({ priceId: PRO_PRICE }),
             })
 
             const response = await POST(request as any)
@@ -81,7 +84,7 @@ describe('/api/stripe/checkout', () => {
             const request = new Request('http://localhost:3000/api/stripe/checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ priceId: 'price_test_pro' }),
+                body: JSON.stringify({ priceId: PRO_PRICE }),
             })
 
             const response = await POST(request as any)
@@ -111,7 +114,7 @@ describe('/api/stripe/checkout', () => {
             const request = new Request('http://localhost:3000/api/stripe/checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ priceId: 'price_pro', locale: 'en' }),
+                body: JSON.stringify({ priceId: PRO_PRICE, locale: 'en' }),
             })
 
             const response = await POST(request as any)
@@ -120,7 +123,7 @@ describe('/api/stripe/checkout', () => {
             expect(stripe.checkout.sessions.create).toHaveBeenCalledWith(
                 expect.objectContaining({
                     mode: 'subscription',
-                    line_items: [{ price: 'price_pro', quantity: 1 }],
+                    line_items: [{ price: PRO_PRICE, quantity: 1 }],
                     subscription_data: {
                         metadata: { userId: session.user.id },
                     },
@@ -167,7 +170,7 @@ describe('/api/stripe/checkout', () => {
             const request = new Request('http://localhost:3000/api/stripe/checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ priceId: 'price_test', locale: 'es' }),
+                body: JSON.stringify({ priceId: PRO_PRICE, locale: 'es' }),
             })
 
             const response = await POST(request as any)
@@ -195,7 +198,7 @@ describe('/api/stripe/checkout', () => {
             const request = new Request('http://localhost:3000/api/stripe/checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ priceId: 'price_test' }),
+                body: JSON.stringify({ priceId: PRO_PRICE }),
             })
 
             const response = await POST(request as any)
@@ -216,7 +219,7 @@ describe('/api/stripe/checkout', () => {
             const request = new Request('http://localhost:3000/api/stripe/checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ priceId: 'price_test' }),
+                body: JSON.stringify({ priceId: PRO_PRICE }),
             })
 
             const response = await POST(request as any)
@@ -232,7 +235,7 @@ describe('/api/stripe/checkout', () => {
             const request = new Request('http://localhost:3000/api/stripe/checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ priceId: 'price_invalid' }),
+                body: JSON.stringify({ priceId: PRO_PRICE }),
             })
 
             const response = await POST(request as any)
@@ -255,7 +258,7 @@ describe('/api/stripe/checkout', () => {
             const request = new Request('http://localhost:3000/api/stripe/checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ priceId: 'price_test_pro' }),
+                body: JSON.stringify({ priceId: PRO_PRICE }),
             })
 
             await POST(request as any)

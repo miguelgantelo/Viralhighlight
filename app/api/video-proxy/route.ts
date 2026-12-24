@@ -13,7 +13,7 @@ const ALLOWED_HOSTS = [
     /\.cdninstagram\.com$/,
     /\.fbcdn\.net$/,
     /\.tiktokcdn\.com$/,
-    /\.tiktok-cdn\./,
+    /^(?:[a-z0-9-]+\.)*tiktok-cdn\.com$/,
 ]
 
 function isAllowed(url: string): boolean {
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
     if (!isAllowed(url)) return new Response('', { status: 403 })
 
     const headers: Record<string, string> = {
-        'Referer': 'https://www.instagram.com/',
+        Referer: 'https://www.instagram.com/',
         'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15',
     }
 
