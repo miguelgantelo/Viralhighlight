@@ -52,7 +52,7 @@ export default function ToolsPage(props: { params: Promise<{ locale: string }> }
     const tLanding = useTranslations('landing')
     const total = String(toolList.length).padStart(2, '0')
 
-    const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+    const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
     return (
         <div className="min-h-screen bg-[#f1eee7]">
