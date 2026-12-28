@@ -9,7 +9,7 @@ import Landing, { LandingAnnouncement } from '@/components/landing/Landing'
 import { alternateLanguages } from '@/lib/i18n/locales'
 
 export const revalidate = 86400 // ISR: regenerate every 24 hours (cached at edge, on-demand refresh available)
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const params = await props.params

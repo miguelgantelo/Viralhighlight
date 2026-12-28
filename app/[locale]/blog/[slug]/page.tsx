@@ -40,7 +40,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     if (!raw) return {}
     const post = getLocalizedPost(raw, locale)
     const t = await getTranslations({ locale, namespace: 'blog' })
-    const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+    const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
     return {
         title: t('post_meta_title', { title: post.title }),
         description: post.excerpt,
@@ -117,7 +117,7 @@ export default async function BlogPostPage(props: Props) {
     const prev = postIndex > 0 ? getLocalizedPost(blogPosts[postIndex - 1], locale) : null
     const next = postIndex < blogPosts.length - 1 ? getLocalizedPost(blogPosts[postIndex + 1], locale) : null
 
-    const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com'
+    const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://viralhighlight.com').replace(/\/$/, '')
 
     return (
         <div className="flex min-h-screen flex-col bg-[#f1eee7]">
