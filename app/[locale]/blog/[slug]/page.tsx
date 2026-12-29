@@ -14,6 +14,8 @@ interface Props {
 }
 
 export const dynamic = 'force-static'
+// Unknown slugs 404 without rendering on demand (ISR reads came from crawlers hitting missing slugs)
+export const dynamicParams = false
 
 // Module-level cache: avoids re-processing markdown on each re-render during ISR
 const markdownCache = new Map<string, string>()
